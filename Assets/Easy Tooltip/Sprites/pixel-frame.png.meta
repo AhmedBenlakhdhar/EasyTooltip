@@ -170,7 +170,7 @@ TextureImporter:
 AssetOrigin:
   serializedVersion: 1
   productId: 329113
-  packageName: Easy Tooltip
-  packageVersion: 2.0
+  packageName: Easy Tooltip - UI Hover, Popup & Hint System
+  packageVersion: 2.0.1
   assetPath: Assets/Easy Tooltip/Sprites/pixel-frame.png
-  uploadId: 846488
+  uploadId: 920726

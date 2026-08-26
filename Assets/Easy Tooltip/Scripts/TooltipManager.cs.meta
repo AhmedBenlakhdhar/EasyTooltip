@@ -3,7 +3,16 @@ guid: 344bd78e94d5024469bdae72b28b383f
 AssetOrigin:
   serializedVersion: 1
   productId: 329113
-  packageName: Easy Tooltip
-  packageVersion: 2.0
+  packageName: Easy Tooltip - UI Hover, Popup & Hint System
+  packageVersion: 2.0.1
   assetPath: Assets/Easy Tooltip/Scripts/TooltipManager.cs
-  uploadId: 846488
+  uploadId: 920726
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {fileID: 2800000, guid: cf433c0f9bfa5924b9e47bfea16862bc, type: 3}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

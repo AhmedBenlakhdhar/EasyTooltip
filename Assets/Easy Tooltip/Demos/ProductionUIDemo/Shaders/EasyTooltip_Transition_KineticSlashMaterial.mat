@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: EasyTooltip_Transition_KineticSlashMaterial
+  m_Shader: {fileID: 4800000, guid: c2e3fe9d5085a304bbddf5ec99d07cfd, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _DepthTex:
+        m_Texture: {fileID: 2800000, guid: 37c15100d39d5ac48899585386f7e604, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NextTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Aberration: 0.015
+    - _AberrationChance: 0.5
+    - _AberrationStrength: 0.1
+    - _BandCount: 30
+    - _BaseGlowWidth: 0.06
+    - _BevelWidth: 0.1
+    - _BurnScale: 8
+    - _CharWidth: 0.08
+    - _DepthCurve: 1
+    - _Distortion: 0.25
+    - _DistortionScale: 0.01
+    - _DistortionSpeed: 3
+    - _DistortionStrength: 0.5
+    - _DistortionWidth: 0.01
+    - _DripLength: 0.4
+    - _DripScale: 6
+    - _DropShadow: 0.85
+    - _EdgeBurn: 2
+    - _EdgeGlowSpread: 30
+    - _EdgeNoise: 0.15
+    - _EdgeThickness: 0.12
+    - _EdgeWidth: 0.1
+    - _EmberWidth: 0.03
+    - _FlareIntensity: 2
+    - _FlashFrequency: 0.3
+    - _FlashIntensity: 4
+    - _FlipNext: 0
+    - _GlitchIntensity: 0.15
+    - _Glossiness: 15
+    - _GlowIntensity: 1.5
+    - _GlowSharpness: 40
+    - _GlowSpread: 25
+    - _GlowWidth: 30
+    - _HeatDistortion: 0.1
+    - _Jaggedness: 0.2
+    - _JitterChance: 1
+    - _JitterSpeed: 35
+    - _LensingFalloff: 6
+    - _LensingStrength: 0.5
+    - _Liquefy: 0.1
+    - _MaxBlockWidth: 45
+    - _MinBlockWidth: 2
+    - _NoiseScale: 15
+    - _NoiseStrength: 0.25
+    - _ParallaxZoom: 1.08
+    - _Progress: 1
+    - _Refraction: 0.3
+    - _RefractionStrength: 0.08
+    - _RiftScale: 4
+    - _RingThickness: 100
+    - _Roughness: 0.2
+    - _ShadowStrength: 0.85
+    - _ShockwaveStrength: 0.025
+    - _SlashAngle: -27
+    - _SlashSpeed: 1.2
+    - _SlideChance: 0.8
+    - _SlideDistance: 0.8
+    - _SlideSpeed: 12
+    - _SmokeScale: 15
+    - _SmokeSpeed: 1.5
+    - _SmokeThickness: 0.15
+    - _SpecularIntensity: 1.5
+    - _Specularity: 1.2
+    - _SpikeCount: 15
+    - _SpikeLength: 0.2
+    - _TearAngle: 0.25
+    - _TearDelay: 0.4
+    - _TearScale: 1.1
+    - _TearSpeed: 0.3
+    - _TearStretch: 5
+    - _TrailLength: 1.5
+    - _TrailTaper: 1.8
+    - _TrailWidth: 0.005
+    - _Viscosity: 0.25
+    - _WarpStrength: 0.15
+    - _WarpWidth: 15
+    m_Colors:
+    - _BleedColor: {r: 0.6, g: 0, b: 0, a: 1}
+    - _BloodColor: {r: 0.4, g: 0, b: 0.02, a: 1}
+    - _CharColor: {r: 0.02, g: 0.01, b: 0.01, a: 1}
+    - _EdgeColor: {r: 0.8, g: 0.1, b: 0, a: 1}
+    - _EmberColor: {r: 3, g: 0.6, b: 0, a: 1}
+    - _EventHorizonColor: {r: 4.0052357, g: 0, b: 0.03921676, a: 1}
+    - _FlashColor: {r: 0, g: 2, b: 3, a: 1}
+    - _FluidColor: {r: 0.4, g: 0, b: 0, a: 1}
+    - _GlowColor: {r: 2.670157, g: 0, b: 0, a: 1}
+    - _RadialCenter: {r: 0.35, g: 0, b: 0, a: 0}
+    - _SlashColor: {r: 1, g: 0.8206505, b: 0.6273585, a: 1}
+    - _SmokeColor: {r: 0.254717, g: 0.254717, b: 0.254717, a: 0.23921569}
+    - _SweepDirection: {r: 0, g: 1, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

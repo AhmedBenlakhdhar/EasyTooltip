@@ -5,9 +5,14 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Easy Tooltip/Demo/Demo Scene.unity
-    guid: 822cf9dd278180e4bac4787df3c3e0cf
+  - enabled: 1
+    path: Assets/Easy Tooltip/Demos/DemoMainMenu/EasyTooltip_MainMenuDemo.unity
+    guid: fbb338e33ee3e5d48ac728f392d95980
+  - enabled: 1
+    path: Assets/Easy Tooltip/Demos/SandboxDemo/EasyTooltip_SandboxDemo.unity
+    guid: 40e53cce58a8b2147863355ab0019df9
+  - enabled: 1
+    path: Assets/Easy Tooltip/Demos/ProductionUIDemo/EasyTooltip_ProductionUIDemoScene.unity
+    guid: 85b91f66967ab5641aa8db2dafbc2a6c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  m_UseUCBPForAssetBundles: 0
