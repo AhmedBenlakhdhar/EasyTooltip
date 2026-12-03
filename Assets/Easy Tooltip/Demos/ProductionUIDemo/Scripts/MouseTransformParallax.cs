@@ -16,8 +16,13 @@ namespace PixeLadder.EasyTooltip.Demo
 
         void Update()
         {
-            float clampedX = Mathf.Clamp(Input.mousePosition.x, 0f, Screen.width);
-            float clampedY = Mathf.Clamp(Input.mousePosition.y, 0f, Screen.height);
+#if ENABLE_INPUT_SYSTEM
+            Vector2 mousePosition = UnityEngine.InputSystem.Mouse.current != null ? UnityEngine.InputSystem.Mouse.current.position.ReadValue() : Vector2.zero;
+#else
+            Vector2 mousePosition = Input.mousePosition;
+#endif
+            float clampedX = Mathf.Clamp(mousePosition.x, 0f, Screen.width);
+            float clampedY = Mathf.Clamp(mousePosition.y, 0f, Screen.height);
 
             float mouseX = (clampedX / Screen.width) * 2f - 1f;
             float mouseY = (clampedY / Screen.height) * 2f - 1f;

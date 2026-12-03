@@ -62,6 +62,15 @@ namespace PixeLadder.EasyTooltip.Editor
 
             float bgTone = EditorGUIUtility.isProSkin ? 0.15f : 0.85f;
             panelBackground = MakeTexture(1, 1, new Color(bgTone, bgTone, bgTone, 0.5f));
+
+            // Restore a preview that was torn down by an inspector rebuild or a script recompile.
+            if (isPreviewing) EditorApplication.delayCall += RestorePreview;
+        }
+
+        private void RestorePreview()
+        {
+            if (this == null || target == null || !isPreviewing || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            ((TooltipHintTrigger)target).EditorPreviewHint();
         }
 
         private void OnDisable()
@@ -69,15 +78,15 @@ namespace PixeLadder.EasyTooltip.Editor
             Undo.undoRedoPerformed -= OnUndoRedo;
             EditorApplication.update -= OnEditorUpdate;
             EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
+            EditorApplication.delayCall -= RestorePreview;
 
-            if (isPreviewing)
+            if (isPreviewing && !Application.isPlaying)
             {
-                TooltipHintTrigger trigger = (TooltipHintTrigger)target;
-                if (trigger != null && Selection.activeGameObject != trigger.gameObject)
-                {
-                    trigger.EditorHideHint();
-                    isPreviewing = false;
-                }
+                // Always remove the preview instance: its reference is lost on a domain reload,
+                // which would otherwise leave a ghost hint in the scene.
+                TooltipHintTrigger trigger = target as TooltipHintTrigger;
+                if (trigger != null) trigger.EditorHideHint();
+                if (trigger == null || Selection.activeGameObject != trigger.gameObject) isPreviewing = false;
             }
 
             if (panelBackground != null) DestroyImmediate(panelBackground);
@@ -145,7 +154,11 @@ namespace PixeLadder.EasyTooltip.Editor
             EditorGUILayout.PropertyField(hintPrefab);
             GUILayout.Space(5);
             EditorGUILayout.LabelField("Hint Text", EditorStyles.boldLabel);
-            hintText.stringValue = EditorGUILayout.TextArea(hintText.stringValue, textAreaStyle, GUILayout.Height(40));
+            EditorGUI.showMixedValue = hintText.hasMultipleDifferentValues;
+            EditorGUI.BeginChangeCheck();
+            string newHintText = EditorGUILayout.TextArea(hintText.stringValue, textAreaStyle, GUILayout.Height(40));
+            if (EditorGUI.EndChangeCheck()) hintText.stringValue = newHintText;
+            EditorGUI.showMixedValue = false;
             EditorGUILayout.EndVertical();
 
             DrawSectionHeader("P O S I T I O N   &   T I M I N G");

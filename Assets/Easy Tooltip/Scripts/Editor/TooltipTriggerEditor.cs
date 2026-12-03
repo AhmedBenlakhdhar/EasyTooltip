@@ -152,7 +152,7 @@ namespace PixeLadder.EasyTooltip.Editor
 
             bannerImage = LoadTexture("EasyTooltipBanner_TooltipTrigger");
             iconRate = LoadTexture("EasyTooltip_IconRate");
-            iconCreate = LoadTexture("EasyTooltip_IconCreate");
+            iconCreate = LoadTexture("EasyTooltip_IconAdd");
             iconSupport = LoadTexture("EasyTooltip_IconSupport");
             iconDelete = LoadTexture("EasyTooltip_IconDelete");
             switchTrackOn = LoadTexture("EasyTooltip_SwitchOn");
@@ -164,6 +164,15 @@ namespace PixeLadder.EasyTooltip.Editor
 
             float bgTone = EditorGUIUtility.isProSkin ? 0.15f : 0.85f;
             panelBackground = MakeTexture(1, 1, new Color(bgTone, bgTone, bgTone, 0.5f));
+
+            // Restore a preview that was torn down by an inspector rebuild or a script recompile.
+            if (isPreviewing) EditorApplication.delayCall += RestorePreview;
+        }
+
+        private void RestorePreview()
+        {
+            if (this == null || target == null || !isPreviewing || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            ((TooltipTrigger)target).EditorPreviewTooltip();
         }
 
         private void OnDisable()
@@ -171,16 +180,17 @@ namespace PixeLadder.EasyTooltip.Editor
             Undo.undoRedoPerformed -= OnUndoRedo;
             EditorApplication.update -= OnEditorUpdate;
             EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
+            EditorApplication.delayCall -= RestorePreview;
 
-            if (isPreviewing)
+            if (isPreviewing && !Application.isPlaying)
             {
-                TooltipTrigger trigger = (TooltipTrigger)target;
-                if (trigger != null && Selection.activeGameObject != trigger.gameObject)
-                {
-                    TooltipManager manager = TooltipManager.Instance != null ? TooltipManager.Instance : FindFirstObjectByType<TooltipManager>();
-                    if (manager != null) manager.HideTooltip();
-                    isPreviewing = false;
-                }
+                // Always remove the preview instance: the manager loses its reference on a domain reload,
+                // which would otherwise leave a ghost tooltip in the scene.
+                TooltipManager manager = TooltipManager.Instance != null ? TooltipManager.Instance : FindAnyObjectByType<TooltipManager>();
+                if (manager != null) manager.HideTooltip();
+
+                TooltipTrigger trigger = target as TooltipTrigger;
+                if (trigger == null || Selection.activeGameObject != trigger.gameObject) isPreviewing = false;
             }
 
             if (panelBackground != null) DestroyImmediate(panelBackground);
@@ -200,7 +210,7 @@ namespace PixeLadder.EasyTooltip.Editor
         {
             if (state == PlayModeStateChange.ExitingEditMode && isPreviewing)
             {
-                TooltipManager manager = TooltipManager.Instance != null ? TooltipManager.Instance : FindFirstObjectByType<TooltipManager>();
+                TooltipManager manager = TooltipManager.Instance != null ? TooltipManager.Instance : FindAnyObjectByType<TooltipManager>();
                 if (manager != null) manager.HideTooltip();
                 isPreviewing = false;
             }
@@ -413,6 +423,7 @@ namespace PixeLadder.EasyTooltip.Editor
             {
                 GUILayout.Space(5);
                 bool isMultiEditing = targets.Length > 1;
+                int deleteIndex = -1;
 
                 for (int i = 0; i < secondaryContent.arraySize; i++)
                 {
@@ -450,16 +461,16 @@ namespace PixeLadder.EasyTooltip.Editor
                         GUI.Label(delRect, "X", new GUIStyle(customLabelStyle) { alignment = TextAnchor.MiddleCenter, fontSize = 12 });
                     }
 
-                    if (deleteClicked && !isMultiEditing)
-                    {
-                        secondaryContent.DeleteArrayElementAtIndex(i);
-                        break;
-                    }
                     EditorGUI.EndDisabledGroup();
-
                     EditorGUILayout.EndHorizontal();
+
+                    if (deleteClicked && !isMultiEditing) deleteIndex = i;
+
                     GUILayout.Space(2);
                 }
+
+                // Delete after the loop so this GUI event draws the same controls as its layout pass.
+                if (deleteIndex >= 0) secondaryContent.DeleteArrayElementAtIndex(deleteIndex);
 
                 GUILayout.Space(5);
 
@@ -517,7 +528,7 @@ namespace PixeLadder.EasyTooltip.Editor
                 EditorGUILayout.PropertyField(anchorPosition);
 
                 TooltipTrigger trigger = (TooltipTrigger)target;
-                TooltipManager manager = TooltipManager.Instance != null ? TooltipManager.Instance : FindFirstObjectByType<TooltipManager>();
+                TooltipManager manager = TooltipManager.Instance != null ? TooltipManager.Instance : FindAnyObjectByType<TooltipManager>();
 
                 if ((isPreviewing || Application.isPlaying) && manager != null && manager.CurrentState != TooltipState.Idle)
                 {
@@ -730,6 +741,7 @@ namespace PixeLadder.EasyTooltip.Editor
                 if (Event.current.type == EventType.MouseDown && switchRect.Contains(Event.current.mousePosition))
                 {
                     prop.boolValue = isMixed ? true : !val;
+                    GUI.changed = true;
                     Event.current.Use();
                 }
             }

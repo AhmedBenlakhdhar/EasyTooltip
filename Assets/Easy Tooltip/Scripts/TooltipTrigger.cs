@@ -193,11 +193,11 @@
         public void EditorPreviewTooltip()
         {
             TooltipManager manager = TooltipManager.Instance;
-            if (manager == null) manager = FindFirstObjectByType<TooltipManager>();
+            if (manager == null) manager = FindAnyObjectByType<TooltipManager>();
             if (manager == null)
             {
                 EnsureManagerExists();
-                manager = FindFirstObjectByType<TooltipManager>();
+                manager = FindAnyObjectByType<TooltipManager>();
             }
             if (manager == null) return;
 
@@ -230,7 +230,7 @@
 
         public void EditorHideTooltip()
         {
-            TooltipManager manager = TooltipManager.Instance != null ? TooltipManager.Instance : FindFirstObjectByType<TooltipManager>();
+            TooltipManager manager = TooltipManager.Instance != null ? TooltipManager.Instance : FindAnyObjectByType<TooltipManager>();
             if (manager != null)
             {
                 manager.HideTooltip();
@@ -390,7 +390,7 @@
 
         private static void EnsureManagerExists()
         {
-            if (TooltipManager.Instance != null || FindFirstObjectByType<TooltipManager>() != null) return;
+            if (TooltipManager.Instance != null || FindAnyObjectByType<TooltipManager>() != null) return;
             GameObject managerPrefab = Resources.Load<GameObject>("TooltipManager");
             if (managerPrefab != null)
             {

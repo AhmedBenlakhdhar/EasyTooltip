@@ -197,7 +197,7 @@ namespace PixeLadder.EasyTooltip
             // If pool is empty or all are active, instantiate a new one
             Canvas targetCanvas = GetComponentInParent<Canvas>();
             if (targetCanvas != null) targetCanvas = targetCanvas.rootCanvas;
-            else targetCanvas = FindFirstObjectByType<Canvas>();
+            else targetCanvas = FindAnyObjectByType<Canvas>();
 
             if (targetCanvas == null) return;
 

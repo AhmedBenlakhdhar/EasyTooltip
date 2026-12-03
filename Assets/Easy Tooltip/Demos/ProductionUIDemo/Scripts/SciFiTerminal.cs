@@ -113,7 +113,11 @@ namespace PixeLadder.EasyTooltip.Demo
 
             if (terminalText != null)
             {
+#if UNITY_2023_2_OR_NEWER
+                terminalText.textWrappingMode = TextWrappingModes.Normal;
+#else
                 terminalText.enableWordWrapping = true;
+#endif
                 terminalText.text = "";
             }
         }

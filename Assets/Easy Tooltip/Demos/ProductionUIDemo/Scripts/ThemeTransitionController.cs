@@ -28,8 +28,7 @@ namespace PixeLadder.EasyTooltip.Demo
         private Texture2D captureTex;
         private RenderTexture nextRT;
         private float[] themeBgAudioSourcePitches;
-
-        private bool initialSwitchPerformed = false;
+        private Material[] transitionMaterialInstances;
 
         private void Start()
         {
@@ -64,7 +63,7 @@ namespace PixeLadder.EasyTooltip.Demo
             captureTex.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
             captureTex.Apply();
 
-            Material transitionMaterial = transitionMaterials[themeIndex];
+            Material transitionMaterial = GetTransitionMaterial(themeIndex);
             transitionOverlay.material = transitionMaterial;
 
             transitionOverlay.texture = captureTex;
@@ -112,6 +111,34 @@ namespace PixeLadder.EasyTooltip.Demo
                 else
                 {
                     themeBgAudioSources[i].Stop();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Returns a runtime copy of the theme's transition material,
+        /// so animating it never modifies the material asset on disk.
+        /// </summary>
+        private Material GetTransitionMaterial(int themeIndex)
+        {
+            if (transitionMaterialInstances == null) transitionMaterialInstances = new Material[transitionMaterials.Length];
+            if (transitionMaterialInstances[themeIndex] == null)
+            {
+                transitionMaterialInstances[themeIndex] = new Material(transitionMaterials[themeIndex]);
+            }
+            return transitionMaterialInstances[themeIndex];
+        }
+
+        private void OnDestroy()
+        {
+            if (mainCamera != null) mainCamera.targetTexture = null;
+            CleanUpTextures();
+
+            if (transitionMaterialInstances != null)
+            {
+                foreach (Material instance in transitionMaterialInstances)
+                {
+                    if (instance != null) Destroy(instance);
                 }
             }
         }

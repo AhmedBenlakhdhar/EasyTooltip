@@ -1,4 +1,4 @@
-# Easy Tooltip v3.0.0 by Ahmed Benlakhdhar
+# Easy Tooltip v3.0.1 by Ahmed Benlakhdhar
 
 A high-performance, zero-setup tooltip system for Unity UI. Designed for artists (via a robust custom inspector) and programmers (via a clean 1-line C# API). Features smart screen clamping, optimized object pooling, and dual-tooltip support.
 

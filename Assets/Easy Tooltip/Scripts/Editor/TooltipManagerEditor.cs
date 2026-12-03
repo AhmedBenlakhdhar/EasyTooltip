@@ -132,6 +132,7 @@ namespace PixeLadder.EasyTooltip.Editor
             GUILayout.Space(5);
             EditorGUILayout.PropertyField(defaultSeparatorSprite);
             EditorGUILayout.PropertyField(defaultSeparatorColor);
+            EditorGUILayout.PropertyField(defaultSeparatorHeight);
             GUILayout.Space(5);
             DrawCustomSwitch(defaultShowOutline, "Show Outline", "Default toggle for the outline border visibility.");
             if (defaultShowOutline.boolValue)
@@ -277,6 +278,7 @@ namespace PixeLadder.EasyTooltip.Editor
                 if (Event.current.type == EventType.MouseDown && switchRect.Contains(Event.current.mousePosition))
                 {
                     prop.boolValue = !val;
+                    GUI.changed = true;
                     Event.current.Use();
                 }
             }

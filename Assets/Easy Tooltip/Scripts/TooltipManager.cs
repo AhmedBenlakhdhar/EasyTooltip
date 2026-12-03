@@ -662,7 +662,7 @@ namespace PixeLadder.EasyTooltip
                 if (foundCanvas != null) targetCanvas = foundCanvas.rootCanvas;
             }
 
-            if (targetCanvas == null) targetCanvas = FindFirstObjectByType<Canvas>();
+            if (targetCanvas == null) targetCanvas = FindAnyObjectByType<Canvas>();
             if (targetCanvas == null) return false;
 
             Tooltip previousTooltip = activeTooltipInstance;
