@@ -176,6 +176,16 @@
         #region Lifecycle
         private void Reset() => EnsureManagerExists();
         private void OnEnable() { if (Application.isPlaying) EnsureManagerExists(); }
+
+        private void OnDisable()
+        {
+            // Pointer exit is not guaranteed when a hovered element is disabled or destroyed,
+            // so make sure its tooltip does not stay on screen (or appear after the hover delay).
+            if (Application.isPlaying && TooltipManager.Instance != null)
+            {
+                TooltipManager.Instance.HideTooltipFor(this);
+            }
+        }
         #endregion
 
         #region Editor Preview
@@ -342,7 +352,7 @@
             if (target == null) return null;
             EnsureManagerExists();
 
-            TooltipTrigger trigger = target.GetComponent<TooltipTrigger>() ?? target.AddComponent<TooltipTrigger>();
+            if (!target.TryGetComponent(out TooltipTrigger trigger)) trigger = target.AddComponent<TooltipTrigger>();
             trigger.Content = content;
             trigger.Title = title;
             trigger.Icon = icon;
@@ -362,7 +372,7 @@
             if (target == null) return null;
             EnsureManagerExists();
 
-            TooltipTrigger trigger = target.GetComponent<TooltipTrigger>() ?? target.AddComponent<TooltipTrigger>();
+            if (!target.TryGetComponent(out TooltipTrigger trigger)) trigger = target.AddComponent<TooltipTrigger>();
 
             if (textBlocks != null && textBlocks.Count > 0)
             {

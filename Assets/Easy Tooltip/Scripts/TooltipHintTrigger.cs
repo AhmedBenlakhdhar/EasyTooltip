@@ -61,7 +61,11 @@ namespace PixeLadder.EasyTooltip
 
         private void OnDisable()
         {
-            if (isHovering) HideHint();
+            // Coroutines cannot run on a disabled component, so release the hint instantly.
+            isHovering = false;
+            if (fadeCoroutine != null) StopCoroutine(fadeCoroutine);
+            fadeCoroutine = null;
+            if (Application.isPlaying) ReleaseHint();
         }
         #endregion
 
@@ -152,10 +156,16 @@ namespace PixeLadder.EasyTooltip
         private void HideHint()
         {
             isHovering = false;
-            if (activeHint != null && activeHint.activeInHierarchy)
+            if (fadeCoroutine != null) StopCoroutine(fadeCoroutine);
+            fadeCoroutine = null;
+
+            if (activeHint != null && activeHint.activeInHierarchy && isActiveAndEnabled)
             {
-                if (fadeCoroutine != null) StopCoroutine(fadeCoroutine);
                 fadeCoroutine = StartCoroutine(FadeRoutine(0f, true));
+            }
+            else
+            {
+                ReleaseHint();
             }
         }
 
@@ -169,6 +179,9 @@ namespace PixeLadder.EasyTooltip
             }
 
             List<GameObject> pool = hintPool[hintPrefab];
+
+            // Drop hints destroyed with their canvas (e.g. after a scene change).
+            pool.RemoveAll(item => item == null);
 
             // Search for an inactive hint in the pool
             foreach (GameObject pooledObj in pool)
@@ -219,10 +232,25 @@ namespace PixeLadder.EasyTooltip
 
             activeCanvasGroup.alpha = targetAlpha;
 
-            if (disableOnComplete && activeHint != null)
+            if (disableOnComplete) ReleaseHint();
+        }
+
+        /// <summary>
+        /// Hides the hint instance and gives it back to the shared pool,
+        /// so another trigger can reuse it without both driving the same object.
+        /// </summary>
+        private void ReleaseHint()
+        {
+            if (activeHint != null)
             {
+                if (activeCanvasGroup != null) activeCanvasGroup.alpha = 0f;
                 activeHint.SetActive(false);
             }
+
+            activeHint = null;
+            activeRect = null;
+            activeCanvasGroup = null;
+            activeTextComponent = null;
         }
         #endregion
 

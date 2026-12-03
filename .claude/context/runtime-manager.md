@@ -9,7 +9,8 @@ File: `Assets/Easy Tooltip/Scripts/TooltipManager.cs` (namespace `PixeLadder.Eas
 - Edit mode (inspector preview): same build done synchronously, no fade. FollowMouse falls back to Fixed BottomLeft. Hide = `DestroyImmediate` and pool entry removed.
 - One active tooltip at a time. Default instance plus `customTooltipPool` (Dictionary prefab → instance). Edit-mode instances use `HideFlags.HideAndDontSave`.
 - `EnsureTooltipReady` reparents the instance to the trigger's root canvas (falls back to the first canvas).
-- `HideTooltip` fires `onTooltipHide`, then `FadeOut` disables the object.
+- `HideTooltip` fires `onTooltipHide`, then `FadeOut` disables the object (hides instantly if the manager can't run coroutines).
+- `HideTooltipFor(trigger)`: hides only if that trigger is pending (Delay, `pendingTrigger`) or shown (`currentTrigger`). Called from `TooltipTrigger.OnDisable`.
 - Input: `ENABLE_INPUT_SYSTEM` → `Mouse.current`, else `Input.mousePosition`.
 
 Related: [runtime-positioning](runtime-positioning.md), [runtime-layout-wrapping](runtime-layout-wrapping.md).

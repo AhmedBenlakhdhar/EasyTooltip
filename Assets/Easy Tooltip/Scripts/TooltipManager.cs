@@ -116,6 +116,7 @@ namespace PixeLadder.EasyTooltip
         private Coroutine activeHideCoroutine;
 
         // Current Request Context
+        private TooltipTrigger pendingTrigger;
         private TooltipTrigger currentTrigger;
         private Transform currentTargetOverride;
         private TooltipPositionMode currentMode;
@@ -181,6 +182,7 @@ namespace PixeLadder.EasyTooltip
             bool clamp, bool flip)
         {
             if (activeShowCoroutine != null) StopCoroutine(activeShowCoroutine);
+            pendingTrigger = trigger;
 
             if (!Application.isPlaying)
             {
@@ -284,8 +286,33 @@ namespace PixeLadder.EasyTooltip
             {
                 if (currentTrigger != null) currentTrigger.onTooltipHide?.Invoke();
                 if (activeHideCoroutine != null) StopCoroutine(activeHideCoroutine);
-                activeHideCoroutine = StartCoroutine(FadeOut(activeCanvasGroup, activeTooltipInstance, currentFadeDuration));
+
+                if (isActiveAndEnabled)
+                {
+                    activeHideCoroutine = StartCoroutine(FadeOut(activeCanvasGroup, activeTooltipInstance, currentFadeDuration));
+                }
+                else
+                {
+                    // The manager cannot run coroutines (e.g. while shutting down): hide instantly.
+                    if (activeCanvasGroup != null) activeCanvasGroup.alpha = 0;
+                    activeTooltipInstance.gameObject.SetActive(false);
+                }
             }
+        }
+
+        /// <summary>
+        /// Hides the tooltip only if it is pending or shown for the given trigger.
+        /// Called automatically when a trigger is disabled or destroyed.
+        /// </summary>
+        /// <param name="trigger">The trigger whose tooltip should be hidden.</param>
+        public void HideTooltipFor(TooltipTrigger trigger)
+        {
+            if (trigger == null) return;
+
+            bool isPending = CurrentState == TooltipState.Delay && ReferenceEquals(pendingTrigger, trigger);
+            bool isShown = (CurrentState == TooltipState.FadingIn || CurrentState == TooltipState.Visible) && ReferenceEquals(currentTrigger, trigger);
+
+            if (isPending || isShown) HideTooltip();
         }
         #endregion
 

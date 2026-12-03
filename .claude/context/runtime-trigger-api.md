@@ -6,6 +6,7 @@ File: `Assets/Easy Tooltip/Scripts/TooltipTrigger.cs`. `[ExecuteAlways]`, implem
 - Pattern: a property getter returns the local value if its flag is set (or there is no manager), else the manager default. Setters set the value AND turn the flag on. Follow this for new options.
 - Without overrideLayout: FollowMouse / TopCenter. Edit-mode `ShowTooltip` maps FollowMouse to Fixed BottomCenter.
 - Events: `onTooltipShow`, `onTooltipHide` (UnityEvent).
-- Static `AddTooltip(GameObject, string content, title, icon)` and `AddTooltip(GameObject, List<string> blocks, ...)`.
+- Static `AddTooltip(GameObject, string content, title, icon)` and `AddTooltip(GameObject, List<string> blocks, ...)`. Uses `TryGetComponent`: never `??` on Unity objects.
+- `OnDisable` (play mode) → `TooltipManager.HideTooltipFor(this)`, so a disabled or destroyed hovered element can't leave its tooltip up.
 - `ShowTooltip()`/`HideTooltip()` are public for UnityEvents. `EditorPreviewTooltip`/`EditorHideTooltip` are `#if UNITY_EDITOR`.
 - Two near-identical arg-building blocks (preview and runtime): keep them in sync.

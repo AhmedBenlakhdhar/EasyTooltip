@@ -1,4 +1,4 @@
-This package contains third-party media used for demonstration purposes only:
+This package contains the following third-party media:
 
 1. Fonts: Cormorant Garamond, Roboto Condensed, Roboto Mono (Google Fonts)
 License: SIL Open Font License (OFL)
@@ -11,3 +11,9 @@ License: Free for commercial use / Public Domain
 
 4. Audio (SFX/Music): Sourced from Pixabay (Altered and combined)
 License: Pixabay Content License (No attribution required)
+
+5. Editor Inspector Font: Roboto Light (Google)
+License: Apache License Version 2.0
+
+6. Demo Input Prompt Icons (mouse buttons)
+License: CC0 1.0 Universal (Public Domain)

@@ -92,8 +92,8 @@ You can configure your global project settings (Max Width, Fade Speeds, Global C
 Edit the **`TooltipManager`** prefab directly. This changes the defaults for your whole project, saving you from setting up colors on every single trigger.
 Prefab Path: `Assets/Easy Tooltip/Resources/TooltipManager.prefab`
 
-**2. Per-Scene Overrides (Optional):**
-Drag the `TooltipManager` prefab into a scene's hierarchy. The system will use this instance and its specific settings for that scene only.
+**2. Scene Instance (Optional):**
+Drag the `TooltipManager` prefab into your first scene's hierarchy and edit that instance. The system will use it instead of auto-generating one. The manager persists across scene loads, so only the first manager that loads is used; managers placed in later scenes are ignored.
 
 ---
 

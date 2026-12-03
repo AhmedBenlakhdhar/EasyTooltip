@@ -4,3 +4,4 @@
 - Root `Assets/` also has non-package files (Settings/, TextMesh Pro/, GoogleSansCode font, `New Scene.unity`, InputSystem_Actions). These are not shipped.
 - Core code uses only uGUI/TMP (pipeline-agnostic); demos need URP. Keep the core working with both input systems.
 - Unity editor MCP / `unity` CLI may be available for compiling and checking.
+- Compile check without an open editor: `unity run --no-tail --log-file <log> "C:/Job/Easy Tooltip"` (no `-quit`), then grep the log for `error CS`.
