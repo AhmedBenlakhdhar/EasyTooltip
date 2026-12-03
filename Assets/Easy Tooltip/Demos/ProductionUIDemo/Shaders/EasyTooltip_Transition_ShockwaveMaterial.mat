@@ -59,7 +59,7 @@ Material:
     - _GridScale: 15
     - _GridThickness: 0.05
     - _NoiseSpread: 0
-    - _Progress: 0.99610966
+    - _Progress: 1
     - _RefractionStrength: 0.03
     - _RingThickness: 7
     - _ScanGradientThickness: 0.5
